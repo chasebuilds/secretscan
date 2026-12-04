@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secretscan"
+version = "0.1.0"
+description = "Secret scanner for source code and git history that reports its precision honestly"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "chasebuilds" }]
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Security"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+secretscan = "secretscan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/secretscan"
+
+[tool.setuptools.packages.find]
+include = ["secretscan*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731", "UP031"]
+
+[tool.ruff.lint.per-file-ignores]
+"secretscan/report.py" = ["E501"]  # embedded CSS and HTML template
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
