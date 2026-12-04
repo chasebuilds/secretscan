@@ -149,3 +149,7 @@ pytest -q
 Tests generate every token at run time from a seed, and the corpus marks every file `FAKE TEST VALUES`. No literal token-shaped string is committed, so push protection has nothing to block.
 
 MIT licensed.
+
+## Related projects
+
+- [pii-scan](https://github.com/chasebuilds/pii-scan): the personal-data counterpart (cards, SSNs, IBANs, routing numbers) with masking and redacted copies.
