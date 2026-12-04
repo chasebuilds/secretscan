@@ -1,0 +1,7 @@
+- id: secretscan
+  name: secretscan (staged files)
+  description: Block commits that add secrets. Values are always redacted in output.
+  entry: secretscan staged
+  language: python
+  pass_filenames: false
+  stages: [pre-commit]
